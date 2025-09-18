@@ -1,0 +1,440 @@
+A simple calculator application in ReactJS involves managing the display and handling user input for numbers and operations.
+1. Project Setup:
+Create a new React project.
+    npx create-react-app simple-calculator
+    cd simple-calculator
+2. App.js (Main Calculator Component):
+This component will manage the state for the display value, handle button clicks, and perform calculations.
+Use the useState hook to manage the displayValue.
+Code
+import React, { useState } from 'react';
+import './App.css'; // For basic styling
+
+function App() {
+  const [displayValue, setDisplayValue] = useState('');
+
+  const handleButtonClick = (value) => {
+    if (value === '=') {
+      try {
+        // Evaluate the expression, handle potential errors
+        setDisplayValue(eval(displayValue).toString());
+      } catch (error) {
+        setDisplayValue('Error');
+      }
+    } else if (value === 'C') {
+      setDisplayValue('');
+    } else {
+      setDisplayValue(displayValue + value);
+    }
+  };
+
+  return (
+    <div className="calculator">
+      <input type="text" className="calculator-display" value={displayValue} readOnly />
+      <div className="calculator-buttons">
+        {['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', '=', '+', 'C'].map((button) => (
+          <button key={button} onClick={() => handleButtonClick(button)}>
+            {button}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+3. App.css (Basic Styling):
+Add basic CSS to style the calculator layout and buttons.
+Code
+.calculator {
+  width: 300px;
+  margin: 50px auto;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-display {
+  width: calc(100% - 20px);
+  height: 40px;
+  margin-bottom: 10px;
+  padding: 0 10px;
+  font-size: 1.5em;
+  text-align: right;
+  border: 1px solid #eee;
+  border-radius: 3px;
+}
+
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.calculator-buttons button {
+  width: 100%;
+  height: 50px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 3px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.calculator-buttons button:hover {
+  background-color: #e0e0e0;
+}
+
+A basic voting application using React JS can be implemented by managing the votes for each candidate in the component's state.
+1. Project Setup:
+If a React project is not already set up, create one using Create React App: 
+Code
+npx create-react-app voting
+cd voting
+2. App.js (Voting Component):
+Replace the content of src/App.js with the following code: 
+JavaScript
+import React, { useState } from 'react';
+import './App.css'; // For basic styling
+
+function App() {
+  // State to store votes for each candidate
+  const [votes, setVotes] = useState({
+    CandidateA: 0,
+    CandidateB: 0,
+    CandidateC: 0,
+  });
+
+  // Function to handle voting for a candidate
+  const voteCandidate = (candidate) => {
+    setVotes((prevVotes) => ({
+      ...prevVotes,
+      [candidate]: prevVotes[candidate] + 1,
+    }));
+  };
+
+  // Determine the leading candidate
+  const leadingCandidate = Object.keys(votes).reduce((a, b) =>
+    votes[a] > votes[b] ? a : b
+  );
+
+  return (
+    <div className="voting-app">
+      <h2>Voting Application</h2>
+      <div className="candidates">
+        {Object.keys(votes).map((candidate) => (
+          <div key={candidate} className="candidate">
+            <h3>{candidate}</h3>
+            <p>Votes: {votes[candidate]}</p>
+            <button onClick={() => voteCandidate(candidate)}>Vote</button>
+          </div>
+        ))}
+      </div>
+      <h3>Leading Candidate: {leadingCandidate}</h3>
+    </div>
+  );
+}
+
+export default App;
+3. App.css (Basic Styling):
+Add some basic styling to src/App.css:
+Code
+.voting-app {
+  width: 400px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.candidate {
+  background-color: #fff;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.candidate h3 {
+  margin: 0;
+  color: #333;
+}
+
+.candidate p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.candidate button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.candidate button:hover {
+  background-color: #0056b3;
+}
+
+h3 {
+  margin-top: 30px;
+  color: #555;
+}
+4. Run the Application:
+Start the development server:
+Code
+npm start
+
+lab programs
+2a.Write a React program to implement a counter button using react class components
+Counter.js
+import React, { Component } from 'react';
+class Counter extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      count: 0,
+    };
+  }
+
+  handleIncrement = () => {
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
+    }));
+  };
+
+  render() {
+    return (
+      <div style={{ textAlign: 'center', marginTop: '50px' }}>
+        <h2>React Class Component Counter</h2>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.handleIncrement}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+
+ App.js
+
+import React from 'react';
+import Counter from './Counter';
+
+function App() {
+  return (
+    <div>
+      <Counter />
+    </div>
+  );
+}
+export default App;
+
+index.js 
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+
+
+
+
+Write a React program to handle the button click events in functional component
+To write a React program that demonstrates how to handle button click events in a functional component,
+Description
+React allows us to handle events like button clicks using event handlers. In functional components, we use the useState hook to manage state. When the button is clicked, the state updates, and the UI re-renders.
+Source Code
+App.js
+import React, { useState } from "react";
+import "./App.css";
+function App() {
+  // State variable to store the count
+  const [count, setCount] = useState(0);
+  // Function to handle button click
+  const handleClick = () => {
+    setCount(count + 1); // Increase count by 1
+  };
+  return (
+    <div className="container">
+      <h2>React Button Click Event Example</h2>
+      <p>You clicked {count} times</p>
+      <button onClick={handleClick}>Click Me</button>
+    </div>
+  );
+}
+export default App;
+App.css
+.container {
+  text-align: center;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #333;
+}
+
+p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+
+
+
+Write a React program to conditionally render a component in the browser
+Aim:To write a React program that demonstrates how to conditionally render a component in the browser using functional components.
+Description
+In React, conditional rendering means showing or hiding elements/components based on certain conditions (like state values). This is similar to using if/else statements in JavaScript.
+We can implement conditional rendering using:
+if / else statements
+ternary operator (condition ? true : false)
+logical AND (&&) operator
+In this experiment, we will toggle the visibility of a component using a button click.
+Source Code
+ App.js
+import React, { useState } from "react";
+import "./App.css";
+
+function Message() {
+  return <h3>Welcome to Conditional Rendering in React!</h3>;
+}
+
+function App() {
+  const [show, setShow] = useState(true);
+
+  const toggleMessage = () => {
+    setShow(!show); // toggle between true and false
+  };
+
+  return (
+    <div className="container">
+      <h2>Conditional Rendering Example</h2>
+      <button onClick={toggleMessage}>
+        {show ? "Hide Message" : "Show Message"}
+      </button>
+      <div className="message-box">
+        {show && <Message />}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+App.css
+.container {
+  text-align: center;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #333;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #007BFF;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.message-box {
+  margin-top: 20px;
+  font-size: 18px;
+  color: green;
+}
+
+
+
+
+22
+Write a React program to display text using String literals
+Aim
+To write a React program that displays text dynamically using JavaScript string literals (template literals) in a functional component.
+
+Description
+String literals in JavaScript are enclosed within backticks (`).
+They allow string interpolation using ${expression} syntax.
+In React, we can use string literals to combine variables and text easily inside JSX.
+This experiment helps students understand how to embed variables inside strings and display them dynamically in a React component.
+
+Source Code
+App.js
+import React from "react";
+import "./App.css";
+
+function App() {
+  const studentName = "Devika";
+  const branch = "artificial intelligence";
+
+  const year = 3;
+
+  return (
+    <div className="container">
+      <h2>Displaying Text using String Literals in React</h2>
+      <p>{`Hello, my name is ${studentName}.`}</p>
+      <p>{`I am studying in ${branch} branch.`}</p>
+      <p>{`I am currently in ${year}rd year.`}</p>
+    </div>
+  );
+}
+
+export default App;
+App.css
+.container {
+  text-align: center;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #2c3e50;
+}
+
+p {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #333;
+}

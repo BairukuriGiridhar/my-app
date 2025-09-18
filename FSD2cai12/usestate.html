@@ -1,0 +1,15 @@
+import React,{UseState}from 'react';
+function CounterButton(){
+const[count,setCount]=usestate(0);
+const handleClick=()=>{
+setCount(count+1);
+};
+return c
+<div style={{textAlign:'center',marginTop:'100px'}}>
+  <h1>React counter example</h1>
+  <p>current count:{count}</p>
+  <button onClick={handleClick}>increment counter</button>
+</div>
+);
+}
+export default CounterButton;

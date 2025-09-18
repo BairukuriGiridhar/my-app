@@ -1,0 +1,109 @@
+     Algarithm
+1). Write any algarithm to calculate area of circle
+ 
+ 1. Start 
+2. Read r value 
+3.Calculate the values of 3.14 *r*r
+4. Display the area of circle 'A'
+5. Stop 
+
+2). Write an Algarithm to calculate area of rectangle 
+1. Start
+2. Read l,b values 
+3. Calculate  area of rectangle l*b
+4. Display the value 'A'
+5. Stop
+
+3). Write an Algarithm to calculate the area of the square
+ 1. Start 
+ 2.Read s1,s2 values 
+ 3. calculate the area of square s*s 
+ 4. Display the value 'A'
+ 5. Stop 
+
+4). Write an Alagarithm to calculate area of speed 
+ 1. Start 
+ 2. Read d, t values 
+ 3. Calculate S= d/t
+ 4. Display the value 's'
+ 5.Stop 
+
+5). Write an Algarithm to calculate energy 
+ 1. Start 
+ 2. Read m,c values 
+ 3. calculate energy E= m*c*c
+ 4. Display the value 'E' 
+ 5.Stop 
+
+6). Write an Algarithm to calculate minitues to hours 
+ 1. Start 
+ 2.Read minitue value 
+ 3. calculate H = min/60 
+ 4. Display the value 'H' 
+ 5. Stop
+
+7). Write an Algarithm to calculate hours tominitues 
+ 1. Start 
+ 2. Read hours value 
+ 3. Calculate m= h*60
+ 4.Display the value 'm'
+ 5.Stop
+
+ 
+8). Write an algarithm to calculate area of distance between two points 
+ 1. Start 
+ 2. Read X1,X2,Y1 And Y2 values 
+ 3.Calculate d=squtv(( x2-x1)*(x2-x1)+(y2-y1)* (y2-y1))
+ 4.Display the value 'd'
+ 5. Stop
+
+9). Write an Algarithm to calculate arae of slope 
+  1. Start 
+ 2. Read x1,x2,y1,y2 values 
+ 3. Caculate m= y2-y1/x2-x1
+ 4. Display the value 'm' 
+ 5. Stop 
+
+10). Write an Algorithm to calculate for swapping of two integer values 
+ 1. Start 
+ 2.Read a,b values 
+ 3. Calculate a=4,b=3 swap c=a
+                                                   a=b
+                                                    b=c
+ 4. Display the a'b value 
+ 5. Stop 
+
+
+SELECTION ALOGRITHMS 
+ 1). Write an algorithm to find whether the given number is even or odd
+  1. Start 
+ 2. Read n value 
+ 3. if (n%2=0) 
+  even
+      else 
+      odd
+  4. Stop 
+ 2). Write an alogirthm to find whether the given number is divisibleby 7
+ 1. Start 
+ 2. Read n value 
+ 3. if (n%7==0) the number is true 
+ 4. Stop 
+  3). Write an alogrithm to check whether the given two number equal or not 
+  1. Start 
+  2. Read a,b values 
+  3. if (a==b)
+        equal 
+        else 
+        not equal 
+  4. Stop 
+ 4). Write an alogrithm to find biggest of two numbers 
+ 1. Start 
+  2. Read a,b values 
+3. if (a>b)
+    a is greater 
+    else 
+    b is greater 
+ 4. Stop 
+ 5). Write an alogrithm to check whether 
+
+            
